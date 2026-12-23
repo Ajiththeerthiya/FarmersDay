@@ -1,13 +1,16 @@
+import { certificateSize, drawCertificateArt } from './certificate-art';
+
 export function makeCertificate(details, portrait, schoolLogo, fiestaBadge) {
   const canvas = document.createElement('canvas');
-  canvas.width = 1600;
-  canvas.height = 1131;
+  canvas.width = certificateSize.width;
+  canvas.height = certificateSize.height;
   const ctx = canvas.getContext('2d');
   const green = '#234432';
   const gold = '#9d7331';
 
   ctx.fillStyle = '#fff9e9';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  drawCertificateArt(ctx);
   ctx.strokeStyle = green;
   ctx.lineWidth = 6;
   ctx.strokeRect(42, 42, 1516, 1047);

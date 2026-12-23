@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { certificateSize, drawCertificateArt } from './certificate-art';
 import { loadPhoto, makeCertificate } from './certificate';
 
 const fields = [
@@ -19,9 +20,17 @@ export default function CertificateForm() {
   const [error, setError] = useState('');
   const [download, setDownload] = useState(null);
   const fileInput = useRef(null);
+  const previewArt = useRef(null);
   const schoolLogo = useRef(null);
   const fiestaBadge = useRef(null);
   const selection = useRef(0);
+
+  useEffect(() => {
+    const canvas = previewArt.current;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawCertificateArt(ctx);
+  }, []);
 
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
   useEffect(() => () => { if (download) URL.revokeObjectURL(download.url); }, [download]);
@@ -141,6 +150,7 @@ export default function CertificateForm() {
         <p className="section-description">Updates as you fill in the form.</p>
         <div className="preview-stage">
           <div className="certificate-preview">
+            <canvas ref={previewArt} className="certificate-art" width={certificateSize.width} height={certificateSize.height} aria-hidden="true" />
             <div className="certificate-border">
               <div className="certificate-school-logo"><img ref={schoolLogo} src="/universal-institutions.jpg" alt="Universal Institutions, Idappadi" /></div>
               <img ref={fiestaBadge} className="certificate-fiesta-badge" src="/universal-fiesta-2026.png" alt="Universal World Records Fiesta 2026 anniversary badge" />
